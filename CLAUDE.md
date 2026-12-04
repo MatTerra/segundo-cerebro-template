@@ -12,10 +12,14 @@ Otimizar para recuperação por agente, não para estética.
 - Pasta dos repositórios de código: `{{PASTA_REPOS}}` (evidência de trabalho por `git log`).
 - Tag de ação humana: `#eu` (fixa; scripts dependem dela).
 - Reuniões: {{FONTE_REUNIOES}} (fellow | roam | teams | nenhuma).
+- E-mail e chat: {{FONTES_MENSAGENS}} (outlook | gmail | teams | slack | roam | nenhum; lidos pelas rotinas agendadas).
+- Canal de aviso ao dono: {{CANAL_AVISO}} (ex.: roam DM userId `<id>` | teams chat consigo mesmo | slack DM | nenhum: só no diário).
+- Daily do time: {{DAILY}} (nome do evento e horário | nenhuma).
 - Tarefas formais: {{TRACKER}} (jira | nenhum). Site: `{{JIRA_SITE}}`. Projetos de interesse: {{JIRA_PROJETOS}}.
 - GitHub: orgs {{GITHUB_ORGS}}; usuário {{GITHUB_USER}}.
 - Dashboard Agenda: {{URL_DASHBOARD}} (ver `scripts/atualizar-agenda.md`).
 - Tarefa agendada do dashboard: {{TAREFA_AGENDADA}}.
+- Tarefas agendadas: {{TAREFAS_AGENDADAS}} (id e horário de cada rotina; prompts em `scripts/tarefa-agendada-<nome>.md`, guia em `docs/tarefas-agendadas.md`).
 - Página de alocação: {{URL_ALOCACAO}} (título e ordem dos gestores: {{ALOCACAO_OPCOES}}; ver `docs/alocacao.md`; "nenhuma" se o dono não gerencia equipe).
 - Integração global (contexto em todas as conversas): {{INTEGRACAO_GLOBAL}} (instalada | não). Ver `docs/global.md`.
 
@@ -40,13 +44,14 @@ Otimizar para recuperação por agente, não para estética.
 - Fora do vault: skill global `segundo-cerebro` (fonte em `global/`, instalada em `~/.claude/` por `scripts/instalar_global.py`).
 - `repos:` dos hubs precisa ter o nome exato da pasta do repo: é por ele que o hook liga uma sessão fora do vault ao projeto.
 
-Guia completo de funcionamento: `docs/funcionamento.md`. Dashboard: `docs/dashboard.md`. Alocação: `docs/alocacao.md`.
+Guia completo de funcionamento: `docs/funcionamento.md`. Dashboard: `docs/dashboard.md`. Alocação: `docs/alocacao.md`. Rotinas agendadas: `docs/tarefas-agendadas.md`.
 
 ## Gotchas de ambiente
 - Python no Windows: rodar com `-X utf8` (ou `PYTHONIOENCODING=utf-8`); cp1252 quebra com acento/emoji.
 - Fellow: `fellow.link/XXXX` não abre por fetch/navegador; casar pelo `meeting_link` do `search_meetings` (`scripts/fellow_extrair.py`).
 - `acli` (Atlassian CLI) não lança worklog: usar o MCP/conector Atlassian para isso.
-- Tarefa agendada pode não conseguir publicar `Artifact` sem aprovação: conferir de vez em quando se o dashboard está de fato atualizando.
+- Rotina agendada pode parar pedindo aprovação de ferramenta e mesmo assim terminar "succeeded": conferir o resumo das execuções, não só o status.
+- Conector de artefatos só anexa arquivos de pastas da sessão: gerar em `.agenda-tmp/` ou `.tmp/` no vault (ignoradas pelo git), nunca na pasta temporária do sistema.
 - `gh ... --jq` com aspas: usar Bash, não PowerShell 5.1.
 - (Acrescentar aqui gotchas novos do ambiente do dono, com data.)
 
