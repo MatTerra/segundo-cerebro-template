@@ -81,6 +81,9 @@ Ver `docs/alocacao.md`. Dev, gestor e período de cada frente em `alocacao:` no 
 ## Dashboard
 Ver `docs/dashboard.md`. Gerado dos mesmos dados que o `/hoje`; atualizado por `/fechar` e por tarefa agendada.
 
+## Rotinas agendadas
+Ver `docs/tarefas-agendadas.md`. O app desktop roda sozinho: sincronização do vault com reuniões, e-mail, chat e tracker (de hora em hora), aviso de prazos e urgências, varredura semanal de esquecidos e atualização do dashboard; opcionais: assistente de daily e worklog diário. Só leem as fontes; escrevem no vault e, no máximo, uma mensagem ao próprio dono. Para mudar uma rotina, editar o `scripts/tarefa-agendada-<nome>.md` dela.
+
 ## Manutenção
 - `agora.md` passou de 80 linhas: mover detalhe para os hubs.
 - Hub grande demais: quebrar em subnotas `<slug>-<tema>.md`.

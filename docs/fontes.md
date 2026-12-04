@@ -28,5 +28,5 @@ Conector Atlassian (claude.ai) ou MCP `atlassian`.
 - **Microsoft 365** (MCP): agenda Outlook, chats Teams, e-mail (só leitura).
 
 ## Artifacts / tarefas agendadas
-- Dashboard: `Artifact` + `ArtifactData` (ver `docs/dashboard.md`).
-- Tarefas agendadas: tools `scheduled-tasks` do app desktop (prompts em `scripts/tarefa-agendada-agenda.md`).
+- Dashboard: conector de artefatos (ver `docs/dashboard.md` e `scripts/atualizar-agenda.md`).
+- Rotinas agendadas: tools `scheduled-tasks` do app desktop. Catálogo, criação e regras em `docs/tarefas-agendadas.md`; prompts em `scripts/tarefa-agendada-<nome>.md`.

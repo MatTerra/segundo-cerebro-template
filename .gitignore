@@ -3,3 +3,5 @@
 .trash/
 __pycache__/
 *.stackdump
+.agenda-tmp/
+.tmp/
