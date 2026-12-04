@@ -19,6 +19,7 @@ Ver o que já existe no Jira para o período:
   `git -C <repo> log --all --author="<nome do autor git>" --since="<ini> 00:00" --until="<fim> 23:59" --format="%ad|%s|%D" --date=iso`
   Chave Jira no branch/mensagem (ex.: `ABC-123`) → card.
 - **Reuniões**: fonte configurada (Fellow `search_meetings`, Roam `meeting_list`, agenda Outlook) no período: título, início, fim. Duração = fim − início.
+  Convite na agenda não prova presença: validar cada reunião nas fontes de reunião configuradas (participantes, gravação, transcrição) antes de contar; perguntar ao dono só o que ficar sem evidência.
 - **Vault**: `diario/<dia>.md` (Feito) e `git log --since --until` do próprio vault (trabalho de gestão/planejamento).
 - **Jira**: cards que o dono atualizou ou comentou no período.
 
@@ -30,8 +31,9 @@ Ver o que já existe no Jira para o período:
 
 ## 4. Propor
 Escrever a tabela em `diario/<dia>.md` > Worklog sugerido (um bloco por dia):
-| card | horas | o quê |
+| card (chave + título do Jira) | horas | o quê |
 |---|---|---|
+Coluna card sempre com chave **e título** (`acli jira workitem view <KEY>`), no diário e na resposta: ninguém decora número de card.
 Mostrar ao dono com total por dia e as lacunas (horas sem evidência). Perguntar o que falta; não inventar.
 
 ## 5. Lançar (só após "ok")
