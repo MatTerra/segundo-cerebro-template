@@ -69,6 +69,7 @@ Guia completo de funcionamento: `docs/funcionamento.md`. Dashboard: `docs/dashbo
   - Tarefas e decisões ficam **só no hub**. Subnota guarda detalhe e linka o hub.
   - Documentos para cliente (propostas, planilhas) ficam fora do vault, na pasta de `pasta_docs:` do hub.
 - `ref/` — fatos duráveis (repos, convenções, buckets de horas, pessoas, preferências). Sem estado efêmero.
+  - `ref/pop/` — POPs: queries SQL frequentes, resoluções usuais, passo a passo operacional. Índice [[pop]] (`ref/pop/pop.md`; se faltar, criar de `templates/pop-indice.md`); uma nota por POP `pop-<tema>.md` (`tipo: pop`, modelo `templates/pop.md`). Consultar antes de resolver problema operacional; solução que vai se repetir vira POP na hora.
 - `diario/YYYY-MM-DD.md` — log do dia: feito, decidido, travado, worklog sugerido.
 - `arquivo/` — projetos concluídos (mover a pasta inteira, `status: concluido`).
 - `templates/` — modelos. `scripts/` — utilitários Python. `docs/` — guias deste sistema.

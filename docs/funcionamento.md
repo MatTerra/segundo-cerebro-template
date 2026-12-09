@@ -14,6 +14,7 @@
 | Detalhe técnico/comercial que cresceu | subnota `projetos/<slug>/<slug>-<tema>.md` |
 | Uma reunião | `projetos/<slug>/reunioes/YYYY-MM-DD-<titulo>.md` |
 | Fato durável (pessoas, repos, regras de horas, normas) | `ref/` |
+| Como resolver o que se repete (query SQL, chamado conhecido, passo a passo) | `ref/pop/pop-<tema>.md` + linha no índice `ref/pop/pop.md` |
 | O que aconteceu no dia, worklog sugerido | `diario/YYYY-MM-DD.md` |
 | Frente encerrada | `arquivo/<slug>/` |
 | Backlog, estimativa, descrição de card | **no tracker (Jira)**, não no vault |
