@@ -11,7 +11,7 @@ Entrada: um ou mais links/temas, opcionalmente o projeto e `--cards`.
 ## 1. Preparar
 - `git pull` na raiz do vault.
 - Projeto: o que o dono disse; senão deduzir pelo título/participantes e conferir com os hubs em `projetos/`. Se nenhum servir: perguntar se é projeto novo (então `/novo-projeto`).
-- Já existe nota com o mesmo `fonte:`? `grep -rl "<código do link>" projetos/` — se sim, atualizar, não duplicar.
+- Já existe nota dessa reunião? A rotina de sincronização pode tê-la criado com outro identificador. `grep -rli` em `projetos/` e `arquivo/` pelo código do link e, depois de achar a reunião (passo 2), pelos outros ids dela (Fellow: `meeting_link` e `note_id`; Roam: id e link `ro.am`); sem achado, olhar as notas `projetos/*/reunioes/<mesma data>-*.md` de título parecido. Achou: atualizar essa nota (acrescentar o link em `fonte:`), não duplicar.
 
 ## 2. Achar a reunião
 

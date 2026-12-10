@@ -50,6 +50,6 @@ _Antes da daily: <reuniões entre agora e a daily, ou "nada">_
 Uma linha por item (~140 caracteres), tema em negrito, cards no fim em itálico, sem sub-listas nem tabela. No máximo 5 itens nos dois primeiros blocos e 6 no terceiro; o resto vira "_Mais: <temas>_".
 
 ## 5. Entrega
-1. Gravar em `diario/<hoje>.md`, seção `## Daily` (logo depois de `## Decidido`; se já existir de rodada anterior, substituir). Wikilinks dos hubs onde houver nota. Commit "Daily <AAAA-MM-DD>: resumo para a daily", `git pull --rebase -q`, `git push`.
+1. Gravar em `diario/<hoje>.md`, seção `## Daily` (logo depois de `## Decidido`; se já existir de rodada anterior, substituir). Wikilinks dos hubs onde houver nota. `git add diario/<hoje>.md` (só ele, nunca `git add -A`), commit "Daily <AAAA-MM-DD>: resumo para a daily", `git pull --rebase --autostash -q`, `git push`.
 2. Mandar o mesmo texto ao dono no canal de aviso, uma vez por dia (chave de idempotência `daily-<AAAA-MM-DD>` quando o conector aceitar). Canal "nenhum": só o diário.
 3. Resumo final: o mesmo texto e, numeradas, as fontes que falharam e até 3 dúvidas.
