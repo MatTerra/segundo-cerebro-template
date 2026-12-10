@@ -30,7 +30,7 @@ Otimizar para recuperação por agente, não para estética.
 - `/update-segundo-cerebro`: traz novidades do template (skills, scripts, docs) com merge de 3 vias; personalização e conteúdo pessoal ficam. Ver `docs/atualizar.md`.
 - `/reuniao <link|tema> [--cards]`: reunião → nota em `reunioes/`, tarefas no hub, Log, diário.
 - `/novo-projeto`: pasta + hub + subnotas + reuniões para frente nova.
-- `/hoje`: pendências do dia (`scripts/hoje.py` + fontes externas configuradas).
+- `/hoje`: pendências do dia (`scripts/hoje.py`, que já traz o status Jira dos cards citados, + fontes externas configuradas), conferidas antes de cobrar.
 - `/worklog [data]`: reconstruir dia, propor tabela de horas, lançar só com "ok".
 - `/turno <texto>`: início/pausa/volta/fim do dia na linha `Turno:` do diário, via `scripts/turno.py` (haiku, uma linha de resposta). "Entrei 8h", "almoço 12h30" dito em qualquer conversa: usar o script, não editar à mão.
 - `/briefing <tema>`: pesquisa em fonte primária → `ref/`, fato vs inferência.
@@ -80,6 +80,11 @@ Guia completo de funcionamento: `docs/funcionamento.md`. Dashboard: `docs/dashbo
 - Ao final de interação com mudanças: `/fechar` (commit + push + dashboard).
 - Não guardar segredos, tokens, senhas, dados pessoais de clientes.
 - Se `confianca: inferido`, perguntar ao dono na primeira oportunidade e atualizar.
+- **Conferir antes de cobrar**: o trabalho avança fora do vault, então tarefa aberta aqui pode já estar resolvida. Antes de listar algo como pendente ou perguntar ao dono se avançou, conferir na fonte:
+  - card Jira citado: status atual (`scripts/hoje.py` já traz; avulso: `python -I -X utf8 scripts/jira_status.py KEY-1 KEY-2`);
+  - PR citado: `gh pr view N -R owner/repo --json state,reviewDecision`;
+  - `#aguardando/<pessoa>`, pedido feito em chat ou combinado em reunião: Roam `chat_search` com a pessoa (`with: [email]`) e/ou o tema desde a data da tarefa (cobre DMs, canais e resumos do Magic Minutes); reuniões recentes no Fellow/Roam (`meeting_search`).
+  - Evidência cobre a tarefa inteira (o card da própria tarefa fechou, a pessoa entregou): marcar `✅ data` com a evidência no Log, sem perguntar. Avançou em parte: reescrever a tarefa com o estado novo. Card só citado de passagem, ou evidência ambígua: mostrar a evidência e perguntar, nunca perguntar no escuro.
 - Fonte de verdade de tarefas formais = tracker (Jira). Aqui: contexto, decisões, pendências informais, o que o tracker não captura.
 - **Não duplicar backlog** (lista de demandas, estimativas, descrição de card): fica no tracker. No vault só a chave e o que o tracker não guarda (decisão de abordagem, fato técnico, contexto do cliente).
 - Escrita externa (worklog, comentário, transição de card, mensagem, e-mail): só com "ok" explícito do dono.

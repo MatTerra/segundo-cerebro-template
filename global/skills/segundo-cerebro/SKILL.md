@@ -15,7 +15,8 @@ Vault: `{{CAMINHO_VAULT}}`. Protocolo completo: `{{CAMINHO_VAULT}}/CLAUDE.md` (l
 2. Por tema/card/pessoa: `grep -rn -i "<termo>" "{{CAMINHO_VAULT}}"/{projetos,ref,agora.md} --include="*.md" | head -30`.
 3. Ler o hub `projetos/<slug>/<slug>.md` (Estado, Próximos passos, Decisões, Log). Subnotas e `reunioes/` só se precisar de detalhe.
 4. Foco e pendências gerais: `agora.md`. Pessoas: `ref/pessoas.md`. Repos: `ref/repos-e-sistemas.md`. Procedimentos, queries e resoluções usuais: índice `ref/pop/pop.md` (procurar lá antes de resolver problema operacional ou escrever query do zero).
-5. Usar o que achar como contexto; citar a nota (`projetos/x/x.md`) quando a resposta depender dela. Nota com `confianca: inferido` = tratar como hipótese. Mensagem externa (chat, e-mail, comentário) só com texto revisado + "ok".
+5. Antes de dizer que algo está pendente ou perguntar ao dono se avançou: conferir na fonte (status do card com `python -I -X utf8 "{{CAMINHO_VAULT}}/scripts/jira_status.py" KEY-1`, PR com `gh`, Roam `chat_search` com a pessoa desde a data da tarefa). Resolvido com evidência: marcar `✅` no vault e dizer a fonte, sem perguntar. Regra completa: "Conferir antes de cobrar" no `CLAUDE.md` do vault.
+6. Usar o que achar como contexto; citar a nota (`projetos/x/x.md`) quando a resposta depender dela. Nota com `confianca: inferido` = tratar como hipótese. Mensagem externa (chat, e-mail, comentário) só com texto revisado + "ok".
 
 ## Registrar (quando surgir informação durável)
 Vale registrar: decisão tomada, prazo combinado, pendência do dono ou de terceiros, fato técnico estável descoberto, mudança de estado de uma frente, solução que vai se repetir (query, resolução de chamado, passo a passo: vira POP em `ref/pop/pop-<tema>.md` de `templates/pop.md`, com linha no índice `ref/pop/pop.md`, criado de `templates/pop-indice.md` se faltar).
