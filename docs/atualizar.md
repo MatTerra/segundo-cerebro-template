@@ -11,6 +11,7 @@ Cada pessoa usa uma **cópia** do template como vault próprio (repo privado). O
 - Mudou só no template: entra limpo. Mudou só aqui: fica como está. Mudou o mesmo trecho dos dois lados: conflito com marcadores `<<<<<<< este vault` / `>>>>>>> template`, que o Claude resolve com você.
 - Funciona mesmo sem histórico git em comum com o template (cópia por download, `rm -rf .git`, "Use this template" do GitHub).
 - Nada é commitado sozinho: a skill revisa, resolve conflitos e só então commita (`template: atualizado até <sha>`).
+- Tarefas agendadas com o prompt escrito por extenso não recebem as correções (o prompt mora em `~/.claude/scheduled-tasks/`, fora do vault). Depois de aplicar, a skill aponta essas tarefas e propõe trocá-las por um prompt-ponteiro, que só manda ler o arquivo da rotina no vault; troca só com o seu ok.
 
 ## O que nunca é tocado
 `projetos/`, `diario/`, `arquivo/`, `ref/`, `agora.md`, `inbox.md`, `README.md` e `.segundo-cerebro/`. Mais o que você listar com `--ignorar <caminho>`.

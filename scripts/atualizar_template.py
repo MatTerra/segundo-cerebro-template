@@ -154,6 +154,8 @@ def aplicar(c):
         print("\nglobal/ mudou: rodar `python -I -X utf8 scripts/instalar_global.py` depois do commit.")
     if any(t.startswith(".claude/skills/") for t in tocados):
         print("Skills mudaram: valem em sessão nova do Claude Code.")
+    if any(t.startswith(("scripts/tarefa-agendada", "docs/tarefas-agendadas")) or t == "scripts/atualizar-agenda.md" for t in tocados):
+        print("Prompts de rotina mudaram: conferir as tarefas agendadas com prompt inline (skill, passo 4).")
     if b"{{" in (VAULT / "CLAUDE.md").read_bytes():
         print("CLAUDE.md tem {{...}}: campo novo na Configuração, preencher.")
 
