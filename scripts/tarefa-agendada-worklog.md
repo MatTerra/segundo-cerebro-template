@@ -18,7 +18,7 @@ Você prepara o lançamento de horas do dono no tracker, um dia por vez, para el
 - Dia que já foi proposto e continua igual: não reapresentar a tabela inteira, só "continua pendente: <dia> (<total> h)". Depois de 3 rodadas sem resposta, parar de propor esse dia e deixar uma tarefa `#eu` no diário de hoje ("validar horas de <dia>").
 
 ## 2. Evidência e proposta
-Seguir `.claude/skills/worklog/SKILL.md` passos 1 a 4 para cada dia (git, reuniões validadas, vault, tracker; total do dia pela linha `Turno:` do diário quando houver). Gravar a tabela em `diario/<dia>.md` > Worklog sugerido, com chave e título de cada card, total do dia e as lacunas (horas sem evidência). Commit "Worklog sugerido <dias>", `git pull --rebase -q`, `git push`.
+Seguir `.claude/skills/worklog/SKILL.md` passos 1 a 4 para cada dia (git, reuniões validadas, vault, tracker; total do dia pela linha `Turno:` do diário quando houver). Gravar a tabela em `diario/<dia>.md` > Worklog sugerido, com chave e título de cada card, total do dia e as lacunas (horas sem evidência). `git add` só dos diários que esta rodada escreveu (nunca `git add -A`), commit "Worklog sugerido <dias>", `git pull --rebase --autostash -q`, `git push`.
 
 ## 3. Aviso
 Se houver proposta nova, UMA mensagem ao dono no canal de aviso: dias, total de cada um, até 3 dúvidas numeradas e "Abra a execução de hoje desta rotina e responda ok para lançar". Sem proposta nova: não mandar nada. Canal "nenhum": só o diário.

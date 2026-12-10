@@ -38,7 +38,7 @@ Aprendidas em uso real; cada prompt repete as que importam para ele.
 3. **Estado por tarefa** em `~/.claude/scheduled-tasks/<id>/estado.json` (última rodada, ids já vistos). Sem ele a rodada duplica nota e repete aviso.
 4. **Silêncio quando não há novidade.** Não mandar mensagem vazia. Proposta que o dono não respondeu não volta inteira todo dia: depois de 3 rodadas iguais, só uma linha ("continuam pendentes: ..."). Uma rotina de horas ficou semanas reapresentando a mesma proposta.
 5. **Dia não útil ou feriado:** parar sem fazer nada (a não ser que o prompt diga o contrário).
-6. **Git:** `git pull --rebase` antes de escrever; commit com prefixo próprio da rotina (ex.: "Sincronização automática HH:MM: ..."); conflito no rebase → `git rebase --abort`, deixar o commit local e avisar no resumo.
+6. **Git:** `git pull --rebase --autostash` antes de escrever; `git add` só dos caminhos que a rodada escreveu (nunca `git add -A`: o dono ou outra rotina pode ter edição em andamento no vault); commit com prefixo próprio da rotina (ex.: "Sincronização automática HH:MM: ..."); conflito no rebase → `git rebase --abort`, deixar o commit local e avisar no resumo.
 7. **Upload para artefato** só de arquivos em pastas da sessão: gerar em `.agenda-tmp/` ou `.tmp/` dentro do vault (ignoradas pelo git) e apagar no fim. A pasta temporária do sistema é recusada.
 8. **Fonte que falhar:** seguir sem ela e dizer no fim qual ficou de fora.
 9. **Resumo final curto e numerado**, para o dono responder por número.
